@@ -12,7 +12,18 @@ The frontend application for Simbatech ServiceOps.
 
 ## Development
 
-Install dependencies:
+From this directory, install dependencies and start the development server:
 
 ```bash
-npm install
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+Available checks:
+
+```bash
+npm run lint
+npm run build
+```

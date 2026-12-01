@@ -1,19 +1,31 @@
 
-# Environment variables and secrets
+# Environment files
 .env
 .env.*
 !.env.example
 
-# Operating system
-.DS_Store
-Thumbs.db
+# Go
+*.exe
+*.dll
+*.so
+*.dylib
+serviceops-api
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Logs
+*.log
 
 # Editors
 .vscode/
 .idea/
 
-# Logs
-*.log
+# Operating system
+.DS_Store
+Thumbs.db
 
 # Temporary files
 tmp/
