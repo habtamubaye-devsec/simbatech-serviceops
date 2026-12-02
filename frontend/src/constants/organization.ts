@@ -9,6 +9,7 @@ export const ORGANIZATION_ROUTES = {
 
 export const ORGANIZATION_NAV_ITEMS = [
   { key: "dashboard", label: "Dashboard", href: ORGANIZATION_ROUTES.DASHBOARD },
+  { key: "customers", label: "Customers", href: "/customers" },
   {
     key: "profile",
     label: "Organization profile",

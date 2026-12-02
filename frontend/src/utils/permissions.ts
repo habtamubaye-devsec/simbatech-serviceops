@@ -12,10 +12,15 @@ export function getOrganizationPermissions(
       canManageCategories: false,
       canManagePriorities: false,
       canManageSchedule: false,
+      canViewCustomers: false,
+      canCreateCustomers: false,
+      canEditCustomers: false,
+      canManageCustomerStatus: false,
+      canManageLocations: false,
     };
   }
 
-  if (role === "Organization Owner") {
+  if (role === "Organization Owner" || role === "Operations Manager") {
     return {
       canAccessWorkspace: true,
       canEditProfile: true,
@@ -23,17 +28,11 @@ export function getOrganizationPermissions(
       canManageCategories: true,
       canManagePriorities: true,
       canManageSchedule: true,
-    };
-  }
-
-  if (role === "Operations Manager") {
-    return {
-      canAccessWorkspace: true,
-      canEditProfile: true,
-      canManageSettings: true,
-      canManageCategories: true,
-      canManagePriorities: true,
-      canManageSchedule: true,
+      canViewCustomers: true,
+      canCreateCustomers: true,
+      canEditCustomers: true,
+      canManageCustomerStatus: true,
+      canManageLocations: true,
     };
   }
 
@@ -45,6 +44,11 @@ export function getOrganizationPermissions(
       canManageCategories: false,
       canManagePriorities: false,
       canManageSchedule: false,
+      canViewCustomers: true,
+      canCreateCustomers: false,
+      canEditCustomers: false,
+      canManageCustomerStatus: false,
+      canManageLocations: false,
     };
   }
 
@@ -55,5 +59,10 @@ export function getOrganizationPermissions(
     canManageCategories: false,
     canManagePriorities: false,
     canManageSchedule: false,
+    canViewCustomers: false,
+    canCreateCustomers: false,
+    canEditCustomers: false,
+    canManageCustomerStatus: false,
+    canManageLocations: false,
   };
 }

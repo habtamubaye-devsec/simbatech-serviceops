@@ -20,6 +20,7 @@ import styles from "./OrganizationLayout.module.css";
 
 export interface OrganizationLayoutProps {
   breadcrumbLabel: string;
+  breadcrumbRoot?: string;
   activeNav: OrganizationNavKey;
   children: React.ReactNode;
 }
@@ -75,6 +76,7 @@ function OrgAccountDropdown({
 
 export function OrganizationLayout({
   breadcrumbLabel,
+  breadcrumbRoot = "Organization",
   activeNav,
   children,
 }: OrganizationLayoutProps) {
@@ -343,7 +345,7 @@ export function OrganizationLayout({
         {/* Desktop & Tablet Top Bar */}
         <header className={styles.desktopHeader}>
           <div className={styles.breadcrumb}>
-            <span>Organization</span>
+            <span>{breadcrumbRoot}</span>
             <span className={styles.breadcrumbSep} aria-hidden="true">
               /
             </span>

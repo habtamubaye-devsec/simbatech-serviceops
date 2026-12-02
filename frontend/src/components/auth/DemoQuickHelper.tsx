@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AUTH_ROUTES, DEMO_MODE } from "@/constants/auth";
+import { CUSTOMER_ROUTES } from "@/constants/customer";
 import { ORGANIZATION_ROUTES } from "@/constants/organization";
 import { PLATFORM_ROUTES } from "@/constants/platform";
 import { DEMO_DEFAULT_PASSPHRASE } from "@/data/demo/auth/users";
@@ -169,6 +170,8 @@ export function DemoQuickHelper() {
               { label: "Service Categories", href: ORGANIZATION_ROUTES.CATEGORIES },
               { label: "Priority Settings", href: ORGANIZATION_ROUTES.PRIORITIES },
               { label: "Working Schedule", href: ORGANIZATION_ROUTES.SCHEDULE },
+              { label: "Customers", href: CUSTOMER_ROUTES.LIST },
+              { label: "Create Customer", href: CUSTOMER_ROUTES.CREATE },
             ].map((item) => (
               <Link
                 key={item.href}

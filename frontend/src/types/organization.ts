@@ -104,4 +104,9 @@ export interface OrganizationPermissions {
   canManageCategories: boolean;
   canManagePriorities: boolean;
   canManageSchedule: boolean;
+  canViewCustomers: boolean;
+  canCreateCustomers: boolean;
+  canEditCustomers: boolean;
+  canManageCustomerStatus: boolean;
+  canManageLocations: boolean;
 }
