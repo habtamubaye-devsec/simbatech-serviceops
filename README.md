@@ -49,6 +49,9 @@ the `PORT` environment variable. Check that the API is running:
 curl http://localhost:8080/healthz
 ```
 
+Open the Swagger UI at `http://localhost:8080/swagger/`. The OpenAPI document
+is available at `http://localhost:8080/swagger/openapi.json`.
+
 Start the frontend in another terminal:
 
 ```bash
