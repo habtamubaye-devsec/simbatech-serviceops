@@ -1,0 +1,22 @@
+.detailGrid {
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px 28px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .detailGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

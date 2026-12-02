@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AUTH_ROUTES, DEMO_MODE } from "@/constants/auth";
+import { ORGANIZATION_ROUTES } from "@/constants/organization";
 import { PLATFORM_ROUTES } from "@/constants/platform";
 import { DEMO_DEFAULT_PASSPHRASE } from "@/data/demo/auth/users";
 import {
@@ -91,14 +92,15 @@ export function DemoQuickHelper() {
                 <Badge variant="success">Platform Super Admin</Badge>
               </li>
               <li>
-                <strong>Alex Morgan</strong>: <code>alex.morgan@simbatech.com</code> (Manager → /profile; 403 on /platform)
+                <strong>Alex Morgan</strong>: <code>alex.morgan@simbatech.com</code> (Manager → Organization Workspace)
               </li>
               <li>
-                <strong>Abebe Kebede</strong>: <code>abebe@simbatech.com</code> (Verified, Owner)
+                <strong>Abebe Kebede</strong>: <code>abebe@simbatech.com</code>{" "}
+                <Badge variant="success">Owner → Organization Workspace</Badge>
               </li>
               <li>
                 <strong>Sara Mekonnen</strong>: <code>sara@simbatech.com</code>{" "}
-                <Badge variant="accent">Unverified → AUTH-04</Badge>
+                <Badge variant="accent">Unverified → AUTH-04 (Read-only Tech once verified)</Badge>
               </li>
               <li>
                 <strong>Dawit Tadesse</strong>: <code>dawit@simbatech.com</code>{" "}
@@ -161,6 +163,12 @@ export function DemoQuickHelper() {
               { label: "Platform Settings", href: PLATFORM_ROUTES.SETTINGS },
               { label: "Audit Logs", href: PLATFORM_ROUTES.AUDIT_LOGS },
               { label: "Security Events", href: PLATFORM_ROUTES.SECURITY_EVENTS },
+              { label: "Org Dashboard", href: ORGANIZATION_ROUTES.DASHBOARD },
+              { label: "Org Profile", href: ORGANIZATION_ROUTES.PROFILE },
+              { label: "Org Settings", href: ORGANIZATION_ROUTES.SETTINGS },
+              { label: "Service Categories", href: ORGANIZATION_ROUTES.CATEGORIES },
+              { label: "Priority Settings", href: ORGANIZATION_ROUTES.PRIORITIES },
+              { label: "Working Schedule", href: ORGANIZATION_ROUTES.SCHEDULE },
             ].map((item) => (
               <Link
                 key={item.href}

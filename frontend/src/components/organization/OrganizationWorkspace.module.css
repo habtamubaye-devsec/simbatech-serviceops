@@ -1,0 +1,66 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.configRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--color-border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--transition-fast);
+}
+
+.configRow:hover {
+  text-decoration: none;
+}
+
+.configRow:hover .configTitle {
+  color: var(--color-accent);
+}
+
+.configRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.configIcon {
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.configTitle {
+  font-size: var(--text-label-size);
+  font-weight: 600;
+  color: var(--color-text-heading);
+  transition: color var(--transition-fast);
+}
+
+.configDesc {
+  margin-top: 2px;
+  font-size: var(--text-caption-size);
+  color: var(--color-text-secondary);
+}
+
+.chevron {
+  color: var(--color-text-muted);
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

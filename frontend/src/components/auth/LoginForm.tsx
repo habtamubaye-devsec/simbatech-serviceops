@@ -4,10 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AUTH_MESSAGES, AUTH_ROUTES } from "@/constants/auth";
+import { ORGANIZATION_ROUTES } from "@/constants/organization";
 import {
   PLATFORM_ROUTES,
   PLATFORM_SUPER_ADMIN_ROLE,
 } from "@/constants/platform";
+import { getOrganizationPermissions } from "@/utils/permissions";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthServiceError } from "@/services/auth.service";
 import { validateEmail, validateRequired } from "@/utils/validation";
@@ -111,8 +113,14 @@ export function LoginForm() {
       }
 
       showToast("Signed in to Simbatech ServiceOps.", "success");
+      const orgPerms = getOrganizationPermissions(
+        result.session?.user.role,
+        result.session?.user.hasRestrictedAccess
+      );
       if (result.session?.user.role === PLATFORM_SUPER_ADMIN_ROLE) {
         router.push(PLATFORM_ROUTES.DASHBOARD);
+      } else if (orgPerms.canAccessWorkspace) {
+        router.push(ORGANIZATION_ROUTES.DASHBOARD);
       } else {
         router.push(AUTH_ROUTES.PROFILE);
       }

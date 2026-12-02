@@ -3,11 +3,13 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { AUTH_ROUTES } from "@/constants/auth";
+import { ORGANIZATION_ROUTES } from "@/constants/organization";
 import {
   PLATFORM_ROUTES,
   PLATFORM_SUPER_ADMIN_ROLE,
 } from "@/constants/platform";
 import { useAuth } from "@/hooks/useAuth";
+import { getOrganizationPermissions } from "@/utils/permissions";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { LoadingState } from "@/components/common/LoadingState";
 
@@ -19,8 +21,14 @@ export default function HomePage() {
     if (!isHydrated) return;
 
     if (status === "authenticated") {
+      const orgPerms = getOrganizationPermissions(
+        user?.role,
+        user?.hasRestrictedAccess
+      );
       if (user?.role === PLATFORM_SUPER_ADMIN_ROLE) {
         router.replace(PLATFORM_ROUTES.DASHBOARD);
+      } else if (orgPerms.canAccessWorkspace) {
+        router.replace(ORGANIZATION_ROUTES.DASHBOARD);
       } else {
         router.replace(AUTH_ROUTES.PROFILE);
       }
@@ -31,7 +39,7 @@ export default function HomePage() {
     } else {
       router.replace(AUTH_ROUTES.LOGIN);
     }
-  }, [isHydrated, status, user?.role, router]);
+  }, [isHydrated, status, user?.role, user?.hasRestrictedAccess, router]);
 
   return (
     <AuthLayout>

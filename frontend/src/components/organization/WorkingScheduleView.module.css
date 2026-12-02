@@ -1,0 +1,75 @@
+.headerRow {
+  display: none;
+}
+
+.dayRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.dayLabelWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dayName {
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  color: var(--color-text-heading);
+}
+
+.closedText {
+  font-size: var(--text-label-size);
+  color: var(--color-text-muted);
+}
+
+.timesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.timeFieldLabel {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .headerRow {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.1fr) 1fr 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .dayRow {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.1fr) 2fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .timesGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .timeFieldLabel {
+    display: none;
+  }
+}
