@@ -9,6 +9,30 @@ export const DEMO_DEFAULT_PASSPHRASE = "Fieldwork!2026";
 
 export const initialDemoUsers: DemoUserRecord[] = [
   {
+    id: "pusr-001",
+    fullName: "Amara Okafor",
+    email: "amara.okafor@simbatech.com",
+    phoneNumber: "+1 (415) 555-0101",
+    role: "Platform Super Administrator",
+    organization: "Simbatech Platform",
+    verified: true,
+    hasRestrictedAccess: false,
+    avatarInitials: "AO",
+    demoAccessKey: DEMO_DEFAULT_PASSPHRASE,
+  },
+  {
+    id: "pusr-002",
+    fullName: "Daniel Kim",
+    email: "daniel.kim@simbatech.com",
+    phoneNumber: "+1 (415) 555-0102",
+    role: "Platform Super Administrator",
+    organization: "Simbatech Platform",
+    verified: true,
+    hasRestrictedAccess: false,
+    avatarInitials: "DK",
+    demoAccessKey: DEMO_DEFAULT_PASSPHRASE,
+  },
+  {
     id: "usr-001",
     fullName: "Alex Morgan",
     email: "alex.morgan@simbatech.com",

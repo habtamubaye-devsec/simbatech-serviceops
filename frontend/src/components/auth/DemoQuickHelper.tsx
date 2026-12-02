@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AUTH_ROUTES, DEMO_MODE } from "@/constants/auth";
+import { PLATFORM_ROUTES } from "@/constants/platform";
 import { DEMO_DEFAULT_PASSPHRASE } from "@/data/demo/auth/users";
 import {
   DEMO_EXPIRED_VERIFICATION_CODE,
@@ -82,7 +83,15 @@ export function DemoQuickHelper() {
             </div>
             <ul style={{ margin: 0, paddingLeft: "18px", lineHeight: 1.7 }}>
               <li>
-                <strong>Alex Morgan</strong>: <code>alex.morgan@simbatech.com</code> (Verified, Manager)
+                <strong>Amara Okafor</strong>: <code>amara.okafor@simbatech.com</code>{" "}
+                <Badge variant="success">Platform Super Admin → Phase 2</Badge>
+              </li>
+              <li>
+                <strong>Daniel Kim</strong>: <code>daniel.kim@simbatech.com</code>{" "}
+                <Badge variant="success">Platform Super Admin</Badge>
+              </li>
+              <li>
+                <strong>Alex Morgan</strong>: <code>alex.morgan@simbatech.com</code> (Manager → /profile; 403 on /platform)
               </li>
               <li>
                 <strong>Abebe Kebede</strong>: <code>abebe@simbatech.com</code> (Verified, Owner)
@@ -146,6 +155,12 @@ export function DemoQuickHelper() {
               { label: "Access Denied", href: AUTH_ROUTES.ACCESS_DENIED },
               { label: "Account Profile", href: AUTH_ROUTES.PROFILE },
               { label: "Change Password", href: AUTH_ROUTES.CHANGE_PASSWORD },
+              { label: "Platform Dashboard", href: PLATFORM_ROUTES.DASHBOARD },
+              { label: "Organizations", href: PLATFORM_ROUTES.ORGANIZATIONS },
+              { label: "Platform Users", href: PLATFORM_ROUTES.USERS },
+              { label: "Platform Settings", href: PLATFORM_ROUTES.SETTINGS },
+              { label: "Audit Logs", href: PLATFORM_ROUTES.AUDIT_LOGS },
+              { label: "Security Events", href: PLATFORM_ROUTES.SECURITY_EVENTS },
             ].map((item) => (
               <Link
                 key={item.href}

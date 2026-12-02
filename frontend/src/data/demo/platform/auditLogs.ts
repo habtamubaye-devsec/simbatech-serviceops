@@ -1,0 +1,81 @@
+import type { PlatformAuditLog } from "@/types/platform";
+
+export const initialPlatformAuditLogs: PlatformAuditLog[] = [
+  {
+    id: "evt-1048",
+    eventId: "EVT-1048",
+    actionType: "ORGANIZATION_CREATED",
+    actionLabel: "Organization created",
+    organizationId: "org-0024",
+    organizationName: "Meridian Field Services",
+    actorName: "Amara Okafor",
+    actorEmail: "amara.okafor@simbatech.com",
+    timestamp: "2025-06-24T10:42:18Z",
+    details:
+      "Registered Meridian Field Services (ORG-0024) as an active customer organization.",
+  },
+  {
+    id: "evt-1047",
+    eventId: "EVT-1047",
+    actionType: "ORGANIZATION_UPDATED",
+    actionLabel: "Organization updated",
+    organizationId: "org-0023",
+    organizationName: "Northstar Maintenance",
+    actorName: "Daniel Kim",
+    actorEmail: "daniel.kim@simbatech.com",
+    timestamp: "2025-06-24T09:18:36Z",
+    details: "Updated platform organization record for Northstar Maintenance.",
+  },
+  {
+    id: "evt-1046",
+    eventId: "EVT-1046",
+    actionType: "ORGANIZATION_DEACTIVATED",
+    actionLabel: "Organization deactivated",
+    organizationId: "org-0021",
+    organizationName: "Cedar Technical Services",
+    actorName: "Amara Okafor",
+    actorEmail: "amara.okafor@simbatech.com",
+    timestamp: "2025-06-23T16:05:12Z",
+    details:
+      "Changed status for Cedar Technical Services (ORG-0021) from Active to Inactive.",
+  },
+  {
+    id: "evt-1045",
+    eventId: "EVT-1045",
+    actionType: "ORGANIZATION_CREATED",
+    actionLabel: "Organization created",
+    organizationId: "org-0022",
+    organizationName: "Atlas Facilities Group",
+    actorName: "Daniel Kim",
+    actorEmail: "daniel.kim@simbatech.com",
+    timestamp: "2025-06-23T11:24:08Z",
+    details:
+      "Registered Atlas Facilities Group (ORG-0022) as an active customer organization.",
+  },
+  {
+    id: "evt-1044",
+    eventId: "EVT-1044",
+    actionType: "ORGANIZATION_ACTIVATED",
+    actionLabel: "Organization activated",
+    organizationId: "org-0018",
+    organizationName: "Beacon Operations",
+    actorName: "Amara Okafor",
+    actorEmail: "amara.okafor@simbatech.com",
+    timestamp: "2025-06-22T14:10:42Z",
+    details:
+      "Changed status for Beacon Operations (ORG-0018) from Inactive to Active.",
+  },
+  {
+    id: "evt-1043",
+    eventId: "EVT-1043",
+    actionType: "ORGANIZATION_CREATED",
+    actionLabel: "Organization created",
+    organizationId: "org-0023",
+    organizationName: "Northstar Maintenance",
+    actorName: "Daniel Kim",
+    actorEmail: "daniel.kim@simbatech.com",
+    timestamp: "2025-06-21T08:35:16Z",
+    details:
+      "Registered Northstar Maintenance (ORG-0023) as an active customer organization.",
+  },
+];

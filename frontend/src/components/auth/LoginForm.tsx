@@ -4,6 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AUTH_MESSAGES, AUTH_ROUTES } from "@/constants/auth";
+import {
+  PLATFORM_ROUTES,
+  PLATFORM_SUPER_ADMIN_ROLE,
+} from "@/constants/platform";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthServiceError } from "@/services/auth.service";
 import { validateEmail, validateRequired } from "@/utils/validation";
@@ -107,7 +111,11 @@ export function LoginForm() {
       }
 
       showToast("Signed in to Simbatech ServiceOps.", "success");
-      router.push(AUTH_ROUTES.PROFILE);
+      if (result.session?.user.role === PLATFORM_SUPER_ADMIN_ROLE) {
+        router.push(PLATFORM_ROUTES.DASHBOARD);
+      } else {
+        router.push(AUTH_ROUTES.PROFILE);
+      }
     } catch (err) {
       if (err instanceof AuthServiceError) {
         setFormError(err.message);

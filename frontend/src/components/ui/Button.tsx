@@ -6,8 +6,8 @@ import styles from "./Button.module.css";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost";
-  size?: "sm" | "md";
+  variant?: "primary" | "secondary" | "ghost" | "danger";
+  size?: "sm" | "compact" | "md";
   fullWidth?: boolean;
   loading?: boolean;
   loadingText?: string;

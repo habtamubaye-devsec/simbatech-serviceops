@@ -1,0 +1,17 @@
+.twoColGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.editWrap {
+  max-width: 680px;
+}
+
+@media (min-width: 1024px) {
+  .twoColGrid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+    gap: 24px;
+  }
+}

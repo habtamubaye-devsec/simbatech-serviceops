@@ -4,6 +4,10 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AUTH_ROUTES } from "@/constants/auth";
+import {
+  PLATFORM_ROUTES,
+  PLATFORM_SUPER_ADMIN_ROLE,
+} from "@/constants/platform";
 import { useAuth } from "@/hooks/useAuth";
 import { Logo } from "@/components/common/Logo";
 import { LoadingState } from "@/components/common/LoadingState";
@@ -70,6 +74,19 @@ export function AccountSettingsLayout({
           </div>
 
           <div className={styles.topbarRight}>
+            {user.role === PLATFORM_SUPER_ADMIN_ROLE && (
+              <Link
+                href={PLATFORM_ROUTES.DASHBOARD}
+                className={styles.signOutBtn}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  textDecoration: "none",
+                }}
+              >
+                Platform Admin
+              </Link>
+            )}
             <span className={styles.topbarUserName}>{user.fullName}</span>
             <span className={styles.avatar} aria-hidden="true">
               {user.avatarInitials}
