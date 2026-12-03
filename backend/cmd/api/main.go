@@ -1,48 +1,55 @@
 package main
 
 import (
-	"errors"
+	"context"
 	"fmt"
 	"log/slog"
-	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
 
+	"github.com/habtamubaye-devsec/simbatech-serviceops/backend/internal/app"
 	"github.com/habtamubaye-devsec/simbatech-serviceops/backend/internal/config"
 	"github.com/habtamubaye-devsec/simbatech-serviceops/backend/internal/platform/logger"
-	"github.com/habtamubaye-devsec/simbatech-serviceops/backend/internal/server"
 )
 
 func main() {
+	// os.Exit does not run deferred functions, so all the work happens in
+	// run and main only turns its result into an exit code.
+	os.Exit(run())
+}
+
+func run() int {
 	cfg, err := config.Load()
 	if err != nil {
 		// The structured logger needs a valid configuration, so this one
 		// message goes straight to stderr.
 		fmt.Fprintf(os.Stderr, "load config: %v\n", err)
-		os.Exit(1)
+		return 1
 	}
 
 	appLogger := logger.New(cfg, os.Stdout)
 	slog.SetDefault(appLogger)
 
-	addr := fmt.Sprintf(":%d", cfg.Port)
-	api := &http.Server{
-		Addr: addr,
-		Handler: server.New(server.Dependencies{
-			Config: cfg,
-			Logger: appLogger,
-		}),
-		ReadHeaderTimeout: cfg.Server.ReadHeaderTimeout,
-		ReadTimeout:       cfg.Server.ReadTimeout,
-		WriteTimeout:      cfg.Server.WriteTimeout,
-		IdleTimeout:       cfg.Server.IdleTimeout,
+	// The context is cancelled on Ctrl+C or when an orchestrator such as
+	// Docker sends SIGTERM.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
-		// Errors raised inside net/http itself go through the structured logger.
-		ErrorLog: slog.NewLogLogger(appLogger.Handler(), slog.LevelError),
+	// After the first signal, restore default signal handling so that a
+	// second Ctrl+C terminates the process immediately if shutdown hangs.
+	go func() {
+		<-ctx.Done()
+		stop()
+	}()
+
+	application := app.New(cfg, appLogger)
+
+	if err := application.Run(ctx); err != nil {
+		appLogger.Error("application stopped with an error", "error", err)
+		return 1
 	}
 
-	appLogger.Info("starting API", "addr", addr)
-	if err := api.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-		appLogger.Error("server stopped unexpectedly", "error", err)
-		os.Exit(1)
-	}
+	appLogger.Info("application stopped")
+	return 0
 }
