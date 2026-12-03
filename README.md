@@ -95,3 +95,11 @@ go get github.com/cloudinary/cloudinary-go/v2
 
 go get github.com/xuri/excelize/v2
 go get github.com/phpdave11/gofpdf
+
+
+
+Command	Purpose
+make run	Starts the backend
+make test	Runs all Go tests
+make vet	Detects suspicious Go code
+make build	Builds the production executable
