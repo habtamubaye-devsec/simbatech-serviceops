@@ -8,12 +8,12 @@ import (
 	"gorm.io/gorm"
 )
 
-var ErrOrganizationNotFound = errors.New("organization not found")
+var ErrTenantNotFound = errors.New("tenant not found")
 
 type Repository interface {
-	Create(ctx context.Context, organization *Organization) error
-	FindByID(ctx context.Context, id uuid.UUID) (*Organization, error)
-	List(ctx context.Context) ([]Organization, error)
+	Create(ctx context.Context, tenant *Tenant) error
+	FindByID(ctx context.Context, id uuid.UUID) (*Tenant, error)
+	List(ctx context.Context) ([]Tenant, error)
 }
 
 type repository struct {
@@ -28,44 +28,44 @@ func NewRepository(db *gorm.DB) Repository {
 
 func (r *repository) Create(
 	ctx context.Context,
-	organization *Organization,
+	tenant *Tenant,
 ) error {
 	return r.db.WithContext(ctx).
-		Create(organization).
+		Create(tenant).
 		Error
 }
 
 func (r *repository) FindByID(
 	ctx context.Context,
 	id uuid.UUID,
-) (*Organization, error) {
-	var organization Organization
+) (*Tenant, error) {
+	var tenant Tenant
 
 	err := r.db.WithContext(ctx).
 		Where("id = ?", id).
-		First(&organization).
+		First(&tenant).
 		Error
 
 	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, ErrOrganizationNotFound
+		return nil, ErrTenantNotFound
 	}
 
 	if err != nil {
 		return nil, err
 	}
 
-	return &organization, nil
+	return &tenant, nil
 }
 
 func (r *repository) List(
 	ctx context.Context,
-) ([]Organization, error) {
-	var organizations []Organization
+) ([]Tenant, error) {
+	var tenants []Tenant
 
 	err := r.db.WithContext(ctx).
 		Order("created_at DESC").
-		Find(&organizations).
+		Find(&tenants).
 		Error
 
-	return organizations, err
+	return tenants, err
 }

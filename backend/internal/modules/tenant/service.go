@@ -17,33 +17,34 @@ func NewService(repository Repository) *Service {
 	}
 }
 
-func (s *Service) CreateOrganization(
+func (s *Service) CreateTenant(
 	ctx context.Context,
 	name string,
-) (*Organization, error) {
+) (*Tenant, error) {
 	name = strings.TrimSpace(name)
 
-	organization := &Organization{
-		ID:   uuid.New(),
-		Name: name,
+	tenant := &Tenant{
+		ID:     uuid.New(),
+		Name:   name,
+		Status: TenantStatusPending,
 	}
 
-	if err := s.repository.Create(ctx, organization); err != nil {
+	if err := s.repository.Create(ctx, tenant); err != nil {
 		return nil, err
 	}
 
-	return organization, nil
+	return tenant, nil
 }
 
-func (s *Service) GetOrganization(
+func (s *Service) GetTenant(
 	ctx context.Context,
 	id uuid.UUID,
-) (*Organization, error) {
+) (*Tenant, error) {
 	return s.repository.FindByID(ctx, id)
 }
 
-func (s *Service) ListOrganizations(
+func (s *Service) ListTenants(
 	ctx context.Context,
-) ([]Organization, error) {
+) ([]Tenant, error) {
 	return s.repository.List(ctx)
 }
